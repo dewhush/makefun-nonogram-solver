@@ -295,7 +295,7 @@ function gridText(p: Puzzle, grid: Int8Array): string {
 }
 
 // Global work budget (line solves) for the whole set, calibrated to stay well inside the 60 s wall.
-const GLOBAL_BUDGET = 450000;
+const GLOBAL_BUDGET = 140000;
 
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
@@ -306,7 +306,7 @@ puzzles.sort((a, b) => a.puzzle.width * a.puzzle.height - b.puzzle.width * b.puz
 let remaining = GLOBAL_BUDGET;
 for (const { id, puzzle } of puzzles) {
   const area = puzzle.width * puzzle.height;
-  const cap = area <= 900 ? 60000 : area <= 2600 ? 250000 : 150000;
+  const cap = area <= 900 ? 30000 : area <= 2600 ? 110000 : 30000;
   const budget = Math.max(0, Math.min(cap, remaining));
   const { grid, work } = solvePuzzle(puzzle, budget);
   remaining -= work;
