@@ -295,7 +295,7 @@ function gridText(p: Puzzle, grid: Int8Array): string {
 }
 
 // Global work budget (line solves) for the whole set, calibrated to stay well inside the 60 s wall.
-const GLOBAL_BUDGET = 550000;
+const GLOBAL_BUDGET = 450000;
 
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
